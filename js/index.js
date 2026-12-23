@@ -35,8 +35,27 @@ addBookToLibrary('Haiti Cherie Vol II', 'James Jean Pierre', 2090, false);
 console.log(myLibrary);
 
 function displayBooks() {
+  const myContainer = document.getElementById('container');
+  myContainer.innerHTML = '';
   for (let i = 0; i < myLibrary.length; i++) {
     console.log(i, myLibrary[i].info());
+    // const myContainer = document.getElementById('container');
+    const card = document.createElement('div');
+    card.textContent = myLibrary[i].info();
+    myContainer.appendChild(card);
   }
 }
-displayBooks();
+// displayBooks();
+
+const myFormBook = document.getElementById('bookForm');
+myFormBook.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const title = document.getElementById('title').value;
+  const author = document.getElementById('author').value;
+  const pages = Number(document.getElementById('pages').value);
+  const isRead = document.getElementById('read').checked;
+
+  addBookToLibrary(title, author, pages, isRead);
+  displayBooks();
+});
