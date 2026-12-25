@@ -42,7 +42,16 @@ function displayBooks() {
     // const myContainer = document.getElementById('container');
     const card = document.createElement('div');
     card.textContent = myLibrary[i].info();
+    const btn = document.createElement('button');
+    btn.textContent = 'Delete';
+    card.appendChild(btn);
+    btn.addEventListener('click', (event) => {
+      console.log('Delete');
+    });
+
     myContainer.appendChild(card);
+
+    // delete buatton
   }
 }
 // displayBooks();
