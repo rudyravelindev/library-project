@@ -14,8 +14,9 @@ function Book(title, author, page, read) {
     }`;
   };
 }
-
-// I need to do this
+Book.prototype.toggleRead = function () {
+  this.read = !this.read;
+};
 const theHobbit = new Book('The Coder', 'Rudy', 250, true);
 const moneyMaker = new Book('The way we see Money', 'Jackson', 750, true);
 
@@ -39,22 +40,34 @@ function displayBooks() {
   myContainer.innerHTML = '';
   for (let i = 0; i < myLibrary.length; i++) {
     console.log(i, myLibrary[i].info());
-    // const myContainer = document.getElementById('container');
     const card = document.createElement('div');
     card.textContent = myLibrary[i].info();
     const btn = document.createElement('button');
     btn.textContent = 'Delete';
+    btn.dataset.id = myLibrary[i].id;
     card.appendChild(btn);
+    const toggleBtn = document.createElement('button');
+    toggleBtn.textContent = 'Toggle Read';
+    toggleBtn.dataset.id = myLibrary[i].id;
+
+    card.appendChild(toggleBtn);
     btn.addEventListener('click', (event) => {
-      console.log('Delete');
+      console.log(btn.dataset.id);
+      const index = myLibrary.findIndex((book) => book.id === btn.dataset.id);
+      myLibrary.splice(index, 1);
+      displayBooks();
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      const book = myLibrary.find((book) => book.id === toggleBtn.dataset.id);
+      book.toggleRead();
+      displayBooks();
     });
 
     myContainer.appendChild(card);
-
-    // delete buatton
   }
 }
-// displayBooks();
+displayBooks();
 
 const myFormBook = document.getElementById('bookForm');
 myFormBook.addEventListener('submit', (event) => {
