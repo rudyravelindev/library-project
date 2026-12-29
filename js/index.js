@@ -41,6 +41,8 @@ function displayBooks() {
   for (let i = 0; i < myLibrary.length; i++) {
     console.log(i, myLibrary[i].info());
     const card = document.createElement('div');
+    card.classList.add('card');
+
     card.textContent = myLibrary[i].info();
     const btn = document.createElement('button');
     btn.textContent = 'Delete';
