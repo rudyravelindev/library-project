@@ -61,3 +61,11 @@ input {
   border: 1px solid #ccc;
   border-radius: 6px;
 }
+.toggle-btn {
+  color: red;
+  font-weight: bold;
+}
+.read-status {
+  color: red;
+  font-weight: bold;
+}

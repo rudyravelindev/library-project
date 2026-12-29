@@ -42,13 +42,19 @@ function displayBooks() {
     console.log(i, myLibrary[i].info());
     const card = document.createElement('div');
     card.classList.add('card');
+    card.textContent = `${myLibrary[i].title} by ${myLibrary[i].author}, ${myLibrary[i].page} pages, `;
 
-    card.textContent = myLibrary[i].info();
+    const status = document.createElement('span');
+    status.classList.add('read-status');
+    status.textContent = myLibrary[i].read ? 'already read' : 'not read yet';
+    card.appendChild(status);
     const btn = document.createElement('button');
     btn.textContent = 'Delete';
     btn.dataset.id = myLibrary[i].id;
     card.appendChild(btn);
     const toggleBtn = document.createElement('button');
+    toggleBtn.classList.add('toggle-btn');
+    toggleBtn.textContent = 'Toggle Read';
     toggleBtn.textContent = 'Toggle Read';
     toggleBtn.dataset.id = myLibrary[i].id;
 
